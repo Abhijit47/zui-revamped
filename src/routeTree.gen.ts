@@ -25,6 +25,9 @@ import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-qu
 import { Route as DemoTrpcTodoRouteImport } from './routes/demo/trpc-todo'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations/index'
 import { Route as DestinationsSlugRouteImport } from './routes/destinations/$slug'
+import { Route as ToursIndexRouteImport } from './routes/tours/index'
+import { Route as ToursSlugRouteImport } from './routes/tours/$slug'
+import { Route as ToursTashkentAmirsoyChimganCharvakRouteImport } from './routes/tours/tashkent-amirsoy-chimgan-charvak'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiTrpcSplatRouteImport } from './routes/api.trpc.$'
 import { Route as DemoGuitarsIndexRouteImport } from './routes/demo/guitars/index'
@@ -116,6 +119,22 @@ const DestinationsSlugRoute = DestinationsSlugRouteImport.update({
   path: '/destinations/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToursIndexRoute = ToursIndexRouteImport.update({
+  id: '/tours/',
+  path: '/tours/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToursSlugRoute = ToursSlugRouteImport.update({
+  id: '/tours/$slug',
+  path: '/tours/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToursTashkentAmirsoyChimganCharvakRoute =
+  ToursTashkentAmirsoyChimganCharvakRouteImport.update({
+    id: '/tours/tashkent-amirsoy-chimgan-charvak',
+    path: '/tours/tashkent-amirsoy-chimgan-charvak',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -183,7 +202,10 @@ export interface FileRoutesByFullPath {
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/trpc-todo': typeof DemoTrpcTodoRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/tours/$slug': typeof ToursSlugRoute
+  '/tours/tashkent-amirsoy-chimgan-charvak': typeof ToursTashkentAmirsoyChimganCharvakRoute
   '/destinations/': typeof DestinationsIndexRoute
+  '/tours/': typeof ToursIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
   '/demo/guitars/$guitarId': typeof DemoGuitarsGuitarIdRoute
@@ -211,7 +233,10 @@ export interface FileRoutesByTo {
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/trpc-todo': typeof DemoTrpcTodoRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/tours/$slug': typeof ToursSlugRoute
+  '/tours/tashkent-amirsoy-chimgan-charvak': typeof ToursTashkentAmirsoyChimganCharvakRoute
   '/destinations': typeof DestinationsIndexRoute
+  '/tours': typeof ToursIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
   '/demo/guitars/$guitarId': typeof DemoGuitarsGuitarIdRoute
@@ -240,7 +265,10 @@ export interface FileRoutesById {
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/trpc-todo': typeof DemoTrpcTodoRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/tours/$slug': typeof ToursSlugRoute
+  '/tours/tashkent-amirsoy-chimgan-charvak': typeof ToursTashkentAmirsoyChimganCharvakRoute
   '/destinations/': typeof DestinationsIndexRoute
+  '/tours/': typeof ToursIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
   '/demo/guitars/$guitarId': typeof DemoGuitarsGuitarIdRoute
@@ -270,7 +298,10 @@ export interface FileRouteTypes {
     | '/demo/tanstack-query'
     | '/demo/trpc-todo'
     | '/destinations/$slug'
+    | '/tours/$slug'
+    | '/tours/tashkent-amirsoy-chimgan-charvak'
     | '/destinations/'
+    | '/tours/'
     | '/api/auth/$'
     | '/api/trpc/$'
     | '/demo/guitars/$guitarId'
@@ -298,7 +329,10 @@ export interface FileRouteTypes {
     | '/demo/tanstack-query'
     | '/demo/trpc-todo'
     | '/destinations/$slug'
+    | '/tours/$slug'
+    | '/tours/tashkent-amirsoy-chimgan-charvak'
     | '/destinations'
+    | '/tours'
     | '/api/auth/$'
     | '/api/trpc/$'
     | '/demo/guitars/$guitarId'
@@ -326,7 +360,10 @@ export interface FileRouteTypes {
     | '/demo/tanstack-query'
     | '/demo/trpc-todo'
     | '/destinations/$slug'
+    | '/tours/$slug'
+    | '/tours/tashkent-amirsoy-chimgan-charvak'
     | '/destinations/'
+    | '/tours/'
     | '/api/auth/$'
     | '/api/trpc/$'
     | '/demo/guitars/$guitarId'
@@ -355,7 +392,10 @@ export interface RootRouteChildren {
   DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
   DemoTrpcTodoRoute: typeof DemoTrpcTodoRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
+  ToursSlugRoute: typeof ToursSlugRoute
+  ToursTashkentAmirsoyChimganCharvakRoute: typeof ToursTashkentAmirsoyChimganCharvakRoute
   DestinationsIndexRoute: typeof DestinationsIndexRoute
+  ToursIndexRoute: typeof ToursIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiTrpcSplatRoute: typeof ApiTrpcSplatRoute
   DemoGuitarsGuitarIdRoute: typeof DemoGuitarsGuitarIdRoute
@@ -481,6 +521,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DestinationsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tours/': {
+      id: '/tours/'
+      path: '/tours'
+      fullPath: '/tours/'
+      preLoaderRoute: typeof ToursIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tours/$slug': {
+      id: '/tours/$slug'
+      path: '/tours/$slug'
+      fullPath: '/tours/$slug'
+      preLoaderRoute: typeof ToursSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tours/tashkent-amirsoy-chimgan-charvak': {
+      id: '/tours/tashkent-amirsoy-chimgan-charvak'
+      path: '/tours/tashkent-amirsoy-chimgan-charvak'
+      fullPath: '/tours/tashkent-amirsoy-chimgan-charvak'
+      preLoaderRoute: typeof ToursTashkentAmirsoyChimganCharvakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -582,7 +643,11 @@ const rootRouteChildren: RootRouteChildren = {
   DemoTanstackQueryRoute: DemoTanstackQueryRoute,
   DemoTrpcTodoRoute: DemoTrpcTodoRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
+  ToursSlugRoute: ToursSlugRoute,
+  ToursTashkentAmirsoyChimganCharvakRoute:
+    ToursTashkentAmirsoyChimganCharvakRoute,
   DestinationsIndexRoute: DestinationsIndexRoute,
+  ToursIndexRoute: ToursIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiTrpcSplatRoute: ApiTrpcSplatRoute,
   DemoGuitarsGuitarIdRoute: DemoGuitarsGuitarIdRoute,
