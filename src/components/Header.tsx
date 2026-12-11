@@ -24,7 +24,7 @@ export default function Header() {
             className="site-brand-react"
             aria-label="Zaanyan Travels home"
           >
-            <img src="/images/zaanyan-logo.png" alt="Zaanyan Travels" />
+            <img src="/zaanyan-logo.png" alt="Zaanyan Travels" />
           </Link>
           <button
             type="button"
