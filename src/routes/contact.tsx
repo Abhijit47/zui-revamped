@@ -1,6 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/contact')({
+  head: () => ({
+    meta: [
+      { title: 'Contact Us | Zaanyan Travels' },
+      {
+        name: 'description',
+        content: 'Get in touch with Zaanyan Travels about your next journey.',
+      },
+    ],
+  }),
   component: RouteComponent,
 })
 

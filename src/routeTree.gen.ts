@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as B2bPartnerRouteImport } from './routes/b2b-partner'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CheckoutSlugRouteImport } from './routes/checkout/$slug'
 import { Route as DemoAiChatRouteImport } from './routes/demo/ai-chat'
@@ -49,6 +50,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const B2bPartnerRoute = B2bPartnerRouteImport.update({
+  id: '/b2b-partner',
+  path: '/b2b-partner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -201,6 +207,7 @@ const DemoApiAiTtsRoute = DemoApiAiTtsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/b2b-partner': typeof B2bPartnerRoute
   '/contact': typeof ContactRoute
   '/checkout/$slug': typeof CheckoutSlugRoute
   '/demo/ai-chat': typeof DemoAiChatRoute
@@ -234,6 +241,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/b2b-partner': typeof B2bPartnerRoute
   '/contact': typeof ContactRoute
   '/checkout/$slug': typeof CheckoutSlugRoute
   '/demo/ai-chat': typeof DemoAiChatRoute
@@ -268,6 +276,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/b2b-partner': typeof B2bPartnerRoute
   '/contact': typeof ContactRoute
   '/checkout/$slug': typeof CheckoutSlugRoute
   '/demo/ai-chat': typeof DemoAiChatRoute
@@ -303,6 +312,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/b2b-partner'
     | '/contact'
     | '/checkout/$slug'
     | '/demo/ai-chat'
@@ -336,6 +346,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/b2b-partner'
     | '/contact'
     | '/checkout/$slug'
     | '/demo/ai-chat'
@@ -369,6 +380,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/b2b-partner'
     | '/contact'
     | '/checkout/$slug'
     | '/demo/ai-chat'
@@ -403,6 +415,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  B2bPartnerRoute: typeof B2bPartnerRoute
   ContactRoute: typeof ContactRoute
   CheckoutSlugRoute: typeof CheckoutSlugRoute
   DemoAiChatRoute: typeof DemoAiChatRoute
@@ -447,6 +460,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/b2b-partner': {
+      id: '/b2b-partner'
+      path: '/b2b-partner'
+      fullPath: '/b2b-partner'
+      preLoaderRoute: typeof B2bPartnerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -670,6 +690,7 @@ const DemoStrapiRouteWithChildren = DemoStrapiRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  B2bPartnerRoute: B2bPartnerRoute,
   ContactRoute: ContactRoute,
   CheckoutSlugRoute: CheckoutSlugRoute,
   DemoAiChatRoute: DemoAiChatRoute,
