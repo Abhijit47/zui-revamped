@@ -2,6 +2,7 @@ import { X } from '@phosphor-icons/react/dist/ssr'
 import { Link } from '@tanstack/react-router'
 import { Menu } from 'lucide-react'
 import { useState } from 'react'
+import { PartnerNavDropdown } from './PartnerAccessMenu'
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -57,7 +58,7 @@ export default function Header() {
             <Link to="/contact" onClick={() => setMenuOpen(false)}>
               Contact
             </Link>
-            {/* <PartnerNavDropdown /> */}
+            <PartnerNavDropdown />
             <a href="mailto:info@zaanyantravels.com">Talk to us</a>
           </div>
         </nav>
