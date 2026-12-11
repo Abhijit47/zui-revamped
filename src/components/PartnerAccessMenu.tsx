@@ -53,6 +53,8 @@ export function PartnerAccessDropdown({ onNavigate }: PartnerMenuProps) {
 export function PartnerNavDropdown() {
   const navigate = useNavigate()
   return (
-    <PartnerAccessDropdown onNavigate={(to) => navigate({ to: to as never })} />
+    <PartnerAccessDropdown
+      onNavigate={(to) => navigate({ to: to as never, viewTransition: true })}
+    />
   )
 }

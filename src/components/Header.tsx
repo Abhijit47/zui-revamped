@@ -24,6 +24,7 @@ export default function Header() {
             to="/"
             className="site-brand-react"
             aria-label="Zaanyan Travels home"
+            viewTransition
           >
             <img src="/zaanyan-logo.png" alt="Zaanyan Travels" />
           </Link>
@@ -42,20 +43,25 @@ export default function Header() {
             className="site-nav-links"
             data-open={menuOpen}
           >
-            <Link to="/" onClick={() => setMenuOpen(false)}>
+            <Link to="/" onClick={() => setMenuOpen(false)} viewTransition>
               Home
             </Link>
             <Link
               to="/destinations"
               search={{ dest: 'all' }}
               onClick={() => setMenuOpen(false)}
+              viewTransition
             >
               Destinations
             </Link>
-            <Link to="/tours" onClick={() => setMenuOpen(false)}>
+            <Link to="/tours" onClick={() => setMenuOpen(false)} viewTransition>
               Tours
             </Link>
-            <Link to="/contact" onClick={() => setMenuOpen(false)}>
+            <Link
+              to="/contact"
+              onClick={() => setMenuOpen(false)}
+              viewTransition
+            >
               Contact
             </Link>
             <PartnerNavDropdown />

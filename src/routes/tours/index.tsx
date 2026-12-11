@@ -168,6 +168,7 @@ function RouteComponent() {
                         params={{ slug: tour.slug }}
                         className="inline-flex h-9 items-center rounded-sm border border-[#173d34]/30 px-3 text-xs font-semibold text-[#173d34] hover:bg-[#173d34]/5"
                         style={{ color: '#173d34' }}
+                        viewTransition
                       >
                         View package ↗
                       </Link>
@@ -197,10 +198,10 @@ function RouteComponent() {
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 sm:flex-row">
           <p>Handcrafted international holidays, planned by one team.</p>
           <div className="flex gap-5">
-            <Link to="/destinations" search={{ dest: 'all' }}>
+            <Link to="/destinations" search={{ dest: 'all' }} viewTransition>
               Destinations
             </Link>
-            <Link to="/tours/tashkent-amirsoy-chimgan-charvak">
+            <Link to="/tours/tashkent-amirsoy-chimgan-charvak" viewTransition>
               Amirsoy tour
             </Link>
             <a href="mailto:info@zaanyantravels.com">Contact</a>

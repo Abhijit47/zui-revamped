@@ -105,8 +105,15 @@ export function DestinationCatalogPage({
               <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102c25]/90 via-[#102c25]/55 to-transparent" />
               <div className="mx-auto w-full max-w-7xl px-5 py-10">
                 <p className="mb-3 text-xs text-white/75">
-                  <Link to="/">Home</Link> /{' '}
-                  <Link to="/destinations" search={{ dest: 'all' }}>
+                  <Link to="/" viewTransition>
+                    Home
+                  </Link>{' '}
+                  /{' '}
+                  <Link
+                    to="/destinations"
+                    search={{ dest: 'all' }}
+                    viewTransition
+                  >
                     Destinations
                   </Link>{' '}
                   / {selectedDestination.name}
@@ -375,6 +382,7 @@ export function DestinationCatalogPage({
                       to="/destinations"
                       search={{ dest: destination.slug }}
                       className="group overflow-hidden rounded-sm border border-[#e3e0d7] bg-[#fffefa] shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                      viewTransition
                     >
                       <div className="relative h-52 overflow-hidden">
                         <img
@@ -423,7 +431,9 @@ export function DestinationCatalogPage({
       <footer className="bg-[#102c25] px-5 py-8 text-sm text-white">
         <div className="mx-auto flex max-w-7xl justify-between gap-4">
           <p>Handcrafted holidays, planned around you.</p>
-          <Link to="/tours">Browse tour ideas</Link>
+          <Link to="/tours" viewTransition>
+            Browse tour ideas
+          </Link>
         </div>
       </footer>
     </div>
@@ -504,6 +514,7 @@ function PackageCard({ tour }: { tour: TourPackage }) {
             params={{ slug: tour.slug }}
             className="inline-flex h-10 items-center justify-center rounded-sm bg-[#173d34] px-4 text-sm font-semibold text-white hover:bg-[#245247]"
             style={{ color: '#fff' }}
+            viewTransition
           >
             View package ↗
           </Link>

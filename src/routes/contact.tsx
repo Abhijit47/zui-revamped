@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/contact')({
   head: () => ({
@@ -20,9 +20,9 @@ function RouteComponent() {
         <div className="container contact-hero-inner">
           <div className="contact-copy">
             <div className="contact-crumbs">
-              <a href="/" data-link>
+              <Link to="/" data-link viewTransition>
                 Home
-              </a>{' '}
+              </Link>{' '}
               / Contact
             </div>
             <span className="eyebrow">A real person, at the other end</span>

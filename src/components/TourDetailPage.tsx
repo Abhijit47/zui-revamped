@@ -11,7 +11,11 @@ export function TourDetailPage({ tour }: { tour: TourPackage | undefined }) {
     return (
       <main className="mx-auto max-w-3xl px-5 py-20">
         <h1 className="font-serif text-4xl">Tour not found</h1>
-        <Link className="mt-5 inline-block underline" to="/tours">
+        <Link
+          className="mt-5 inline-block underline"
+          to="/tours"
+          viewTransition
+        >
           Back to tours
         </Link>
       </main>
@@ -30,8 +34,14 @@ export function TourDetailPage({ tour }: { tour: TourPackage | undefined }) {
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102c25]/90 to-transparent" />
           <div className="mx-auto w-full max-w-7xl px-5 py-12">
             <p className="mb-3 text-xs text-white/75">
-              <Link to="/">Home</Link> / <Link to="/tours">Tours</Link> /{' '}
-              {tour.destination}
+              <Link to="/" viewTransition>
+                Home
+              </Link>{' '}
+              /{' '}
+              <Link to="/tours" viewTransition>
+                Tours
+              </Link>{' '}
+              / {tour.destination}
             </p>
             <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#f1d784]">
               {tour.destination} · {tour.style}
@@ -212,6 +222,7 @@ export function TourDetailPage({ tour }: { tour: TourPackage | undefined }) {
                   search={{ days }}
                   className="mt-4 flex h-11 w-full items-center justify-center rounded-md bg-[#173d34] px-4 text-sm font-semibold text-white hover:bg-[#245247] focus:outline-none focus:ring-2 focus:ring-[#316c5b] focus:ring-offset-2"
                   style={{ color: '#ffffff' }}
+                  viewTransition
                 >
                   Choose dates &amp; guests ↗
                 </Link>
@@ -230,6 +241,7 @@ export function TourDetailPage({ tour }: { tour: TourPackage | undefined }) {
             <Link
               to="/tours"
               className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-sm border border-[#173d34]/30 bg-[#fffefa] px-4 text-sm font-semibold text-[#173d34] no-underline transition-colors hover:bg-[#eef1e9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#316c5b] focus-visible:ring-offset-2"
+              viewTransition
             >
               Browse more tour ideas <span aria-hidden="true">↗</span>
             </Link>
@@ -243,7 +255,7 @@ export function TourDetailPage({ tour }: { tour: TourPackage | undefined }) {
       <footer className="bg-[#102c25] px-5 py-9 text-sm text-white">
         <div className="mx-auto flex max-w-7xl justify-between gap-4">
           <p>Handcrafted holidays, planned around you.</p>
-          <Link to="/destinations" search={{ dest: 'all' }}>
+          <Link to="/destinations" search={{ dest: 'all' }} viewTransition>
             Explore destinations
           </Link>
         </div>
