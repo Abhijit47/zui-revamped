@@ -1,0 +1,9 @@
+allowBuilds:
+  esbuild: true
+  lightningcss: true
+  '@prisma/engines': true
+  prisma: true
+  "@google/genai": true
+  protobufjs: true
+packages:
+  - .
