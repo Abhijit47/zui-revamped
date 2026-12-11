@@ -5,5 +5,6 @@ allowBuilds:
   prisma: true
   "@google/genai": true
   protobufjs: true
+  core-js: true
 packages:
   - .
