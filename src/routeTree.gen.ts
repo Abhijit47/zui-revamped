@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as B2bPartnerRouteImport } from './routes/b2b-partner'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as CheckoutSlugRouteImport } from './routes/checkout/$slug'
 import { Route as DemoAiChatRouteImport } from './routes/demo/ai-chat'
 import { Route as DemoAiImageRouteImport } from './routes/demo/ai-image'
@@ -60,6 +61,11 @@ const B2bPartnerRoute = B2bPartnerRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckoutSlugRoute = CheckoutSlugRouteImport.update({
@@ -209,6 +215,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/b2b-partner': typeof B2bPartnerRoute
   '/contact': typeof ContactRoute
+  '/login': typeof LoginRoute
   '/checkout/$slug': typeof CheckoutSlugRoute
   '/demo/ai-chat': typeof DemoAiChatRoute
   '/demo/ai-image': typeof DemoAiImageRoute
@@ -243,6 +250,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/b2b-partner': typeof B2bPartnerRoute
   '/contact': typeof ContactRoute
+  '/login': typeof LoginRoute
   '/checkout/$slug': typeof CheckoutSlugRoute
   '/demo/ai-chat': typeof DemoAiChatRoute
   '/demo/ai-image': typeof DemoAiImageRoute
@@ -278,6 +286,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/b2b-partner': typeof B2bPartnerRoute
   '/contact': typeof ContactRoute
+  '/login': typeof LoginRoute
   '/checkout/$slug': typeof CheckoutSlugRoute
   '/demo/ai-chat': typeof DemoAiChatRoute
   '/demo/ai-image': typeof DemoAiImageRoute
@@ -314,6 +323,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/b2b-partner'
     | '/contact'
+    | '/login'
     | '/checkout/$slug'
     | '/demo/ai-chat'
     | '/demo/ai-image'
@@ -348,6 +358,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/b2b-partner'
     | '/contact'
+    | '/login'
     | '/checkout/$slug'
     | '/demo/ai-chat'
     | '/demo/ai-image'
@@ -382,6 +393,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/b2b-partner'
     | '/contact'
+    | '/login'
     | '/checkout/$slug'
     | '/demo/ai-chat'
     | '/demo/ai-image'
@@ -417,6 +429,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   B2bPartnerRoute: typeof B2bPartnerRoute
   ContactRoute: typeof ContactRoute
+  LoginRoute: typeof LoginRoute
   CheckoutSlugRoute: typeof CheckoutSlugRoute
   DemoAiChatRoute: typeof DemoAiChatRoute
   DemoAiImageRoute: typeof DemoAiImageRoute
@@ -474,6 +487,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checkout/$slug': {
@@ -692,6 +712,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   B2bPartnerRoute: B2bPartnerRoute,
   ContactRoute: ContactRoute,
+  LoginRoute: LoginRoute,
   CheckoutSlugRoute: CheckoutSlugRoute,
   DemoAiChatRoute: DemoAiChatRoute,
   DemoAiImageRoute: DemoAiImageRoute,
