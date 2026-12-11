@@ -24,7 +24,6 @@ import { Route as DemoPosthogRouteImport } from './routes/demo/posthog'
 import { Route as DemoPrismaRouteImport } from './routes/demo/prisma'
 import { Route as DemoStoreRouteImport } from './routes/demo/store'
 import { Route as DemoStrapiRouteImport } from './routes/demo/strapi'
-import { Route as DemoTableRouteImport } from './routes/demo/table'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
 import { Route as DemoTrpcTodoRouteImport } from './routes/demo/trpc-todo'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations/index'
@@ -116,11 +115,6 @@ const DemoStoreRoute = DemoStoreRouteImport.update({
 const DemoStrapiRoute = DemoStrapiRouteImport.update({
   id: '/demo/strapi',
   path: '/demo/strapi',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoTableRoute = DemoTableRouteImport.update({
-  id: '/demo/table',
-  path: '/demo/table',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
@@ -226,7 +220,6 @@ export interface FileRoutesByFullPath {
   '/demo/prisma': typeof DemoPrismaRoute
   '/demo/store': typeof DemoStoreRoute
   '/demo/strapi': typeof DemoStrapiRouteWithChildren
-  '/demo/table': typeof DemoTableRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/trpc-todo': typeof DemoTrpcTodoRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
@@ -261,7 +254,6 @@ export interface FileRoutesByTo {
   '/demo/prisma': typeof DemoPrismaRoute
   '/demo/store': typeof DemoStoreRoute
   '/demo/strapi': typeof DemoStrapiRouteWithChildren
-  '/demo/table': typeof DemoTableRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/trpc-todo': typeof DemoTrpcTodoRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
@@ -297,7 +289,6 @@ export interface FileRoutesById {
   '/demo/prisma': typeof DemoPrismaRoute
   '/demo/store': typeof DemoStoreRoute
   '/demo/strapi': typeof DemoStrapiRouteWithChildren
-  '/demo/table': typeof DemoTableRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/trpc-todo': typeof DemoTrpcTodoRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
@@ -334,7 +325,6 @@ export interface FileRouteTypes {
     | '/demo/prisma'
     | '/demo/store'
     | '/demo/strapi'
-    | '/demo/table'
     | '/demo/tanstack-query'
     | '/demo/trpc-todo'
     | '/destinations/$slug'
@@ -369,7 +359,6 @@ export interface FileRouteTypes {
     | '/demo/prisma'
     | '/demo/store'
     | '/demo/strapi'
-    | '/demo/table'
     | '/demo/tanstack-query'
     | '/demo/trpc-todo'
     | '/destinations/$slug'
@@ -404,7 +393,6 @@ export interface FileRouteTypes {
     | '/demo/prisma'
     | '/demo/store'
     | '/demo/strapi'
-    | '/demo/table'
     | '/demo/tanstack-query'
     | '/demo/trpc-todo'
     | '/destinations/$slug'
@@ -440,7 +428,6 @@ export interface RootRouteChildren {
   DemoPrismaRoute: typeof DemoPrismaRoute
   DemoStoreRoute: typeof DemoStoreRoute
   DemoStrapiRoute: typeof DemoStrapiRouteWithChildren
-  DemoTableRoute: typeof DemoTableRoute
   DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
   DemoTrpcTodoRoute: typeof DemoTrpcTodoRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
@@ -564,13 +551,6 @@ declare module '@tanstack/react-router' {
       path: '/demo/strapi'
       fullPath: '/demo/strapi'
       preLoaderRoute: typeof DemoStrapiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/table': {
-      id: '/demo/table'
-      path: '/demo/table'
-      fullPath: '/demo/table'
-      preLoaderRoute: typeof DemoTableRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo/tanstack-query': {
@@ -723,7 +703,6 @@ const rootRouteChildren: RootRouteChildren = {
   DemoPrismaRoute: DemoPrismaRoute,
   DemoStoreRoute: DemoStoreRoute,
   DemoStrapiRoute: DemoStrapiRouteWithChildren,
-  DemoTableRoute: DemoTableRoute,
   DemoTanstackQueryRoute: DemoTanstackQueryRoute,
   DemoTrpcTodoRoute: DemoTrpcTodoRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
